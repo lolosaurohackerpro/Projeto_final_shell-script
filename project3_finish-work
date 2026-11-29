@@ -3,12 +3,74 @@
 #O usuário deve conseguir apontar aonde quer executar a limpeza
 #O usuário deve escolher um período que deseja limpar os arquivos
 
+#mostra quais são os arquivos na pasta
+#-a mostra arquivos ocultos -h mostra KB MB e GB -S ordena por tamanho
+listar() {
+echo "==== ARQUIVOS NO DIRETORIO ===="
+echo
+sudo ls -lahS "$diretorio"
+echo
+echo "==============================="
+}
+
+#Opcao para excluir o arquivo ou nao
+excluir() {
+echo "=====EXCLUIR====="
+echo " 1 - SIM "
+echo " 2 - NÃO "
+echo "================="
+read opcao
+case $opcao in
+1) TEMPO;;
+2) inicio;;
+*) echo "INVÁLIDO"; excluir;;
+esac
+}
+
+#/tmp é curta duração /var/tmp é longa
+arqt() {
+echo "====== OPÇÕES ======"
+echo " 1 - Curta duração"
+echo " 2 - Longa duração"
+echo "===================="
+read opcao
+case $opcao in
+1)  diretorio=$(sudo find /tmp) ; TEMPO;;
+2)  diretorio=$(sudo find /var/tmp) ; TEMPO;;
+esac
+}
+
+TEMPO() {
+echo
+echo "===== TEMPO ======"
+echo " Neste momento"
+echo " 1 - 7 Dias"
+echo " 2 - 30 Dias"
+echo " 3 - 90 Dias"
+echo " 4 - 365 Dias"
+echo " 5 - 365 ou + Dias"
+echo " 6 - Voltar "
+echo "=================="
+echo
+read -p "Escolha uma das opções acima: " opca0
+echo
+
+case $opca0 in
+1) echo;;
+6) inicio;;
+esac
+}
+
+inicio() {
 #Exibição das opções disponíveis ao usuário p/ a limpeza de arquivos
+clear
 echo "==== LIMPEZA DE ARQUIVOS ===="
 echo " 1 - Downloads"
 echo " 2 - Documentos"
 echo " 3 - Área de Trabalho"
 echo " 4 - Informar outro diretório"
+echo " 5 - Caches e Arquivos Temp"
+echo " 6 - Logs antigos"
 echo "============================="
 echo
 read -p "Escolha uma das opções acima: " opcao
@@ -17,27 +79,14 @@ echo
 
 case $opcao in
 #Do 1 ao 3, o comando xdg localiza especificamente onde aquele diretório está e salva na variavel diretório
-1) diretorio=$(xdg-user-dir DOWNLOAD) ; TEMPO ;;
-2) diretorio=$(xdg-user-dir DOCUMENTS) ; TEMPO ;;
-3) diretorio=$(xdg-user-dir DESKTOP) ; TEMPO ;;
+1) diretorio=$(xdg-user-dir DOWNLOAD) ; listar; excluir;;
+2) diretorio=$(xdg-user-dir DOCUMENTS) ;listar;  excluir ;;
+3) diretorio=$(xdg-user-dir DESKTOP) ; listar; excluir ;;
 4) ALTERNATIVO ;;
+5) arqt ;;
 *) echo "digite uma opção válida" ;;
 esac
 
 }
 
-TEMPO () {
-echo
-echo "===== TEMPO ======"
-echo " 1 - 7 Dias"
-echo " 2 - 30 Dias"
-echo " 3 - 90 Dias"
-echo " 4 - 365 Dias"
-echo " 5 - 365 ou + Dias"
-echo "=================="
-echo
-read -p "Escolha uma das opções acima: " opca0
-echo
-
-case $opca0 in
-1)
+inicio
