@@ -29,12 +29,21 @@ case $opcao in
 1) diretorio=$(xdg-user-dir DOWNLOAD) ; listar ;;
 2) diretorio=$(xdg-user-dir DOCUMENTS) ;listar ;;
 3) diretorio=$(xdg-user-dir DESKTOP) ; listar ;;
-4) ALTERNATIVO ;;
+4) alternativo ;;
 5) arqt ;;
 6) diretorio="/var/log" ; listar ;;
 7) exit ;;
 *) echo "DIGITE UMA OPÇÃO VÁLIDA (ENTER)"; read;  inicio ;;
 esac
+}
+
+alternativo() {
+echo "Digite o endereço do diretório que deseja realizar a limpa"
+echo
+echo "Exemplo: /mnt/c/Users/nome-do-usuario/downloads"
+echo
+read -p "Digite o endereço do diretório: " diretorio
+listar
 }
 
 #-a mostra arquivos ocultos -h mostra KB MB e GB -S ordena por tamanho
